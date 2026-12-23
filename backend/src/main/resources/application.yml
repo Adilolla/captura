@@ -1,0 +1,24 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+spring:
+  datasource:
+    url: ${CAPTURA_DATABASE_URL:jdbc:h2:file:./data/captura;MODE=MySQL;DATABASE_TO_LOWER=TRUE}
+    username: ${CAPTURA_DATABASE_USER:sa}
+    password: ${CAPTURA_DATABASE_PASSWORD:}
+  servlet:
+    multipart:
+      max-file-size: 8MB
+      max-request-size: 64MB
+  flyway:
+    enabled: true
+captura:
+  storage-path: ${CAPTURA_STORAGE_PATH:./data/assets}
+  ocr-enabled: ${CAPTURA_OCR_ENABLED:false}
+  ocr-url: ${CAPTURA_OCR_URL:http://127.0.0.1:8091}
+  qwen-enabled: ${CAPTURA_QWEN_ENABLED:false}
+  qwen-url: ${CAPTURA_QWEN_URL:}
+  qwen-model: ${CAPTURA_QWEN_MODEL:Qwen/Qwen3.5-4B}
+  qwen-key: ${CAPTURA_QWEN_KEY:}
+  image-generation-enabled: ${CAPTURA_IMAGE_GENERATION_ENABLED:false}

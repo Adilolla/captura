@@ -1,0 +1,8 @@
+[
+  {"name":"Cedar and Stone Landscaping","industry":"Home service","services":["Garden design","Lawn care"],"email":"cedar@example.com","phone":"510-555-0148"},
+  {"name":"Bright Day Cleaning","industry":"Home service","services":["Home cleaning","Office cleaning"],"email":"bright@example.com","phone":"510-555-0151"},
+  {"name":"Northside Barber","industry":"Beauty","services":["Haircuts","Beard trims"],"email":"northside@example.com","phone":"510-555-0162"},
+  {"name":"Open Book Tutoring","industry":"Professional service","services":["Math tutoring","Reading support"],"email":"openbook@example.com","phone":"510-555-0173"},
+  {"name":"Aperture Photo Studio","industry":"Professional service","services":["Portraits","Photography"],"email":"aperture@example.com","phone":"510-555-0184"},
+  {"name":"Shine Mobile Detail","industry":"Home service","services":["Interior detailing","Exterior detailing"],"email":"shine@example.com","phone":"510-555-0195"}
+]

@@ -1,0 +1,29 @@
+services:
+  captura:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      CAPTURA_DATABASE_URL: "jdbc:h2:file:/data/captura;MODE=MySQL;DATABASE_TO_LOWER=TRUE"
+      CAPTURA_STORAGE_PATH: /data/assets
+      CAPTURA_OCR_ENABLED: "true"
+      CAPTURA_OCR_URL: http://ocr:8091
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - captura-data:/data
+    depends_on:
+      - ocr
+    restart: unless-stopped
+
+  ocr:
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    volumes:
+      - ocr-cache:/var/lib/captura-ocr
+    restart: unless-stopped
+
+volumes:
+  captura-data:
+  ocr-cache:

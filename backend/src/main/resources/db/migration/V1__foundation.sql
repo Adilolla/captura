@@ -1,0 +1,9 @@
+CREATE TABLE users (id VARCHAR(36) PRIMARY KEY, email VARCHAR(254) NOT NULL UNIQUE, password_hash VARCHAR(100) NOT NULL, created_at TIMESTAMP NOT NULL);
+CREATE TABLE sessions (token_hash VARCHAR(64) PRIMARY KEY, user_id VARCHAR(36) NOT NULL, expires_at TIMESTAMP NOT NULL, FOREIGN KEY (user_id) REFERENCES users(id));
+CREATE TABLE projects (id VARCHAR(36) PRIMARY KEY, draft_token_hash VARCHAR(64) NOT NULL, owner_id VARCHAR(36), state VARCHAR(40) NOT NULL, notes TEXT NOT NULL, profile_json TEXT NOT NULL, site_json TEXT NOT NULL, qa_json TEXT NOT NULL, warnings_json TEXT NOT NULL, slug VARCHAR(100) UNIQUE, created_at TIMESTAMP NOT NULL, updated_at TIMESTAMP NOT NULL, FOREIGN KEY (owner_id) REFERENCES users(id));
+CREATE TABLE assets (id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, storage_key VARCHAR(80) NOT NULL, original_name VARCHAR(255) NOT NULL, mime_type VARCHAR(40) NOT NULL, size_bytes BIGINT NOT NULL, sha256 VARCHAR(64) NOT NULL, classification VARCHAR(40) NOT NULL, ocr_text TEXT NOT NULL, created_at TIMESTAMP NOT NULL, FOREIGN KEY (project_id) REFERENCES projects(id));
+CREATE TABLE agent_runs (id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, agent_type VARCHAR(40) NOT NULL, provider VARCHAR(80) NOT NULL, model VARCHAR(120) NOT NULL, status VARCHAR(20) NOT NULL, latency_ms BIGINT NOT NULL, error_code VARCHAR(80), created_at TIMESTAMP NOT NULL, FOREIGN KEY (project_id) REFERENCES projects(id));
+CREATE TABLE leads (id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, name VARCHAR(150) NOT NULL, phone VARCHAR(50) NOT NULL, email VARCHAR(254) NOT NULL, message TEXT NOT NULL, status VARCHAR(20) NOT NULL, created_at TIMESTAMP NOT NULL, FOREIGN KEY (project_id) REFERENCES projects(id));
+CREATE INDEX assets_project_idx ON assets(project_id);
+CREATE INDEX runs_project_idx ON agent_runs(project_id);
+CREATE INDEX leads_project_idx ON leads(project_id);
